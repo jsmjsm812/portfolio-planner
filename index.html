@@ -1041,6 +1041,21 @@ code { font-family: ui-monospace, Menlo, monospace; font-size: .88em; background
       </div>
 
       <div class="proj-grid">
+        <button class="proj" type="button" data-cat="solo" data-open="reborn">
+          <div class="proj-cover pj-hero pj-hero-clean" style="aspect-ratio:16/9;border-bottom:1px solid var(--line)">
+            <img data-img="reborn_title" alt="환생했더니 무기였습니다 타이틀 아트">
+            <span class="badge-2d" style="left:14px;top:14px;transform:none">2D</span>
+          </div>
+          <div class="proj-body">
+            <span class="stove-live" style="background:transparent;color:var(--text-dim,#9aa3b5);border:1px solid var(--line)">개발 중</span>
+            <h4>환생했더니 무기였습니다</h4>
+            <p>무기로 다시 태어나는 방치형 키우기 RPG입니다. 환생할 때마다 다음 생의 무기를 고르고, 기획 밸런스를 시뮬레이터로 맞췄습니다.</p>
+            <span class="proj-role">1인 개발 · Android · PC · 2026.11 ~</span>
+            <div class="tagrow"><span>Idle RPG</span><span>Rebirth</span><span>Balance</span><span>Solo</span></div>
+            <div class="proj-facts"><span>개발 중</span><span>AI · Claude Code</span></div>
+            <span class="proj-open">자세히 보기 ▸</span>
+          </div>
+        </button>
         <button class="proj" type="button" data-cat="team" data-open="mawang">
           <div class="proj-cover pj-hero pj-hero-clean" style="aspect-ratio:16/9;border-bottom:1px solid var(--line)">
             <img data-img="mawang_title" alt="용사 때문에 레벨업 타이틀 아트">
@@ -1364,7 +1379,8 @@ var GAME_IMG = {
   lg_title: "img/lg_title.webp",
   wc_harvest: "img/wc_harvest.webp",
   wc_fishing: "img/wc_fishing.webp",
-  wc_cooking: "img/wc_cooking.webp"
+  wc_cooking: "img/wc_cooking.webp",
+  reborn_title: "img/reborn_title.webp"
 };
 </script>
 <script>
@@ -1614,6 +1630,43 @@ var PROJECTS = {
         '<div class="dcards"><div><b>마왕 튜토리얼</b><span>실제 마왕 프리팹을 살아 움직이는 초상화로 띄워 대사로 설명합니다. 첫 배치·첫 전투·첫 보상·첫 보스 같은 상황을 감지해 한 번만 나오고, 설명 대상 UI는 주변을 어둡게 해 강조합니다.</span></div><div><b>오프닝 스토리</b><span>배경 위에 실제 마왕·마왕군·용사 프리팹을 실시간으로 얹은 컷신. 용사 침공 장면은 3줄 행렬, 횃불, 먼지, 경보 연출.</span></div><div><b>로딩 화면</b><span>모든 씬 이동에 적용. 실제 비동기 로딩 진행도를 따르되, 마왕이 로딩 바 위를 0%에서 100%까지 달리도록 최소 연출 시간을 둡니다.</span></div><div><b>웨이브 배너</b><span>팀원의 승리 결과창 아트를 재사용해 UI와 한 벌로 보이게 했습니다. 보스 웨이브는 경고 줄무늬와 붉은 화면 가장자리.</span></div><div><b>카메라 자동 구도</b><span>마왕군과 가까운 용사들을 한 화면에 담도록 거리와 중심을 계산합니다. 범위는 시간 평균, 작은 변화는 무시, 확대는 느리게·축소는 빠르게.</span></div><div><b>체력바 · 전투 피드백</b><span>깎인 만큼 노란 잔상이 잠깐 머문 뒤 줄어드는 체력바, 묶어서 보여 주는 피해 숫자, 마지막 처치 슬로모션, 스킬 시전 화면 펀치.</span></div></div><p>튜토리얼 초상화는 프리팹을 복제한 뒤 그림과 애니메이터만 남기고 스크립트·충돌체를 지워(전투에 등록되지 않게) 화면 밖 카메라로 RenderTexture에 그립니다. 애니메이터를 <code>UnscaledTime</code>으로 돌려서 설명 중 게임이 멈춰도 마왕은 움직이고, 같은 방식을 오프닝 스토리와 로딩 화면에서도 재사용했습니다.</p>' },
       { id:'learn', icon:'08', label:'배운 점', html:
         '<p>혼자 만들 때는 시스템을 씬에 바로 붙여도 됐지만, 다섯 명이 동시에 만드는 프로젝트에서는 <b>다른 사람의 일정에 내 검증이 묶이지 않게 하는 구조</b>가 먼저였습니다. 코어를 순수 C#으로 떼어 놓은 덕분에 실제 전투가 완성되기 전에 성장 시스템을 끝낼 수 있었습니다.</p><p>남의 코드에 기능을 붙일 때는 많이 고치는 것보다, 값이 없으면 원래대로 도는 작은 접점을 만들고 그 사실을 커밋에 분명히 적는 편이 팀 전체 속도를 지킨다는 것을 배웠습니다. 밸런스도 감으로 숫자를 바꾸기보다 시트에서 출발해 시뮬레이션과 플레이로 확인하는 반복 구조를 만들어 두니, 피드백이 들어왔을 때 근거를 갖고 조정할 수 있었습니다.</p>' }
+    ]
+  },
+  reborn: {
+    title: 'REBORN AS\nA WEAPON', name: '환생했더니 무기였습니다', sub: '1인 개발 · 방치형 키우기 RPG · 2026.11.25 ~ 개발 중',
+    keyArt: 'reborn_title', keyArtRatio: '16/9',
+    tagline: '무기로 다시 태어나 원시 시대부터 미래 시대까지 사냥하는 방치형 RPG. 환생할 때마다 다음 생의 무기를 직접 고릅니다',
+    intro: '『전생했더니 검이었습니다』에서 출발한 1인 개발 방치형 키우기 RPG입니다. 주인공은 사람이 아니라 무기이고, 환생은 숫자를 처음으로 돌리는 버튼이 아니라 다음 생의 무기를 후보 3개 중에서 고르는 선택으로 바꿨습니다. 기본 공격, 공격 확장, 환생, 영구 강화를 기획하고 규칙과 밸런스를 맞췄습니다. 지금은 개발 중이고, 밸런스는 시뮬레이터로만 검증했습니다.',
+    spec: [['기간','2026.11.25 ~ (개발 중)'],['엔진','Unity 6000.3.23f1 · URP'],['플랫폼','Android 세로 · PC'],['팀','1인 개발'],['상태','개발 중 (출시 전)']],
+    sections: [
+      { id:'intent', icon:'01', label:'기획 의도', html:
+        '<p>방치형의 환생은 보통 숫자를 처음으로 돌리는 버튼입니다. 그러면 환생이 매번 같은 반복으로 느껴집니다. 그래서 환생을 <b>다음 생에 어떤 무기로 태어날지 고르는 순간</b>로 만들었습니다. 시대 보스를 잡을수록 더 높은 시대의 무기가 후보에 올라옵니다.</p>' },
+      { id:'loop', icon:'02', label:'코어 루프 설계', html:
+        '<div class="dcards">' +
+        '<div><b>기본 공격</b><span>시작 무기 돌도끼를 골드로 강화. 레벨마다 피해 ×1.1, Lv.10·25·50·100·200을 넘으면 ×2. 자리를 비운 시간도 최대 8시간까지 골드로 받습니다.</span></div>' +
+        '<div><b>공격 확장</b><span>스킬 10·정령 12·각인 3종을 카드로 얻어 슬롯(최대 6칸)에 끼웁니다. 보석 소환은 1회 60, 10회 540. 같은 카드·같은 등급 3장을 합치면 한 등급 위 1장.</span></div>' +
+        '<div><b>환생</b><span>최고층의 절반(최소 5층)에 닿으면 열립니다. 층·골드·레벨을 비우고 환생 포인트(최고층² × 시대 보정)를 받습니다. 다음 생의 무기는 후보 3개 중에서 고르고, 열린 가장 높은 시대의 무기가 꼭 1개 들어갑니다.</span></div>' +
+        '<div><b>영구 강화</b><span>포인트로 슬롯 3~6번째를 열고, 모든 피해 ×1.14·모든 골드 ×1.1을 단계마다 올립니다. 카드와 등급, 보석은 환생 뒤에도 남습니다.</span></div>' +
+        '</div>' },
+      { id:'balance', icon:'03', label:'숫자로 맞춘 밸런스', html:
+        '<p>실제 규칙(<code>GameState</code>)으로 8시간 자동 플레이하는 시뮬레이터를 만들어 수치를 맞췄습니다.</p>' +
+        '<div class="dcards">' +
+        '<div><b>50층 클리어</b><span>막히면 환생하는 플레이로 2시간 51분</span></div>' +
+        '<div><b>8시간 플레이</b><span>65층, 환생 11회</span></div>' +
+        '<div><b>환생만 반복</b><span>5층에서 막힘. 멀리 가는 쪽이 이득이 되도록 포인트를 최고층 제곱으로 줬습니다</span></div>' +
+        '</div>' },
+      { id:'problem', icon:'04', label:'문제 정의와 수정', html:
+        '<div class="dcards">' +
+        '<div><b>카드가 금방 전부 신화가 됨</b><span>소환 1회 30 기준으로 8시간에 1300회 뽑으면 모두 신화가 됐습니다. 1회 60, 10회 540으로 올렸습니다.</span></div>' +
+        '<div><b>증폭이 너무 커짐</b><span>피해 ×1.25를 18단계 올리면 44배가 됐습니다. ×1.14로 낮췄습니다. 골드도 ×1.2에서 ×1.1로 낮췄습니다.</span></div>' +
+        '<div><b>등급 배율이 너무 빠름</b><span>×1.6·2.5·4·6.5 설정에서는 50층이 1시간 54분에 끝났습니다. ×1~×3으로 낮췄습니다.</span></div>' +
+        '<div><b>상위 시대 무기가 잘 안 나옴</b><span>강화 10단계면 한 시대 위 무기가 두 배 잘 나오게 하고, 열린 가장 높은 시대 무기는 후보에 늘 넣었습니다.</span></div>' +
+        '</div>' },
+      { id:'verify', icon:'05', label:'검증', html:
+        '<p>규칙은 MonoBehaviour 없는 순수 C# <code>GameState</code>에 두어서 에디터 테스트와 시뮬레이터로 바로 돌립니다. EditMode 테스트 37개가 강화, 환생, 소환 천장, 합성, 슬롯 장착, 세이브 옮기기, 다음 시대 후보를 확인합니다.</p>' +
+        '<p>빌드에서만 몬스터가 안 보이던 문제도 찾았습니다. 에디터에서는 보였지만 빌드에서 GPU 인스턴싱 셰이더가 빠져 있었습니다. 그래픽 설정을 고쳐서 해결했습니다.</p>' },
+      { id:'next', icon:'06', label:'남은 일', html:
+        '<p>실제 사람이 플레이해 보며 난이도와 템포를 확인해야 합니다. 지금 수치는 시뮬레이션 기준입니다. 영상과 최종 빌드는 아직 없습니다.</p>' },
     ]
   }
 };
