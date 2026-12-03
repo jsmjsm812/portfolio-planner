@@ -1047,12 +1047,11 @@ code { font-family: ui-monospace, Menlo, monospace; font-size: .88em; background
             <span class="badge-2d" style="left:14px;top:14px;transform:none">3D</span>
           </div>
           <div class="proj-body">
-            <span class="stove-live" style="background:transparent;color:var(--text-dim,#9aa3b5);border:1px solid var(--line)">개발 완료</span>
             <h4>환생했더니 무기였습니다</h4>
             <p>무기로 다시 태어나는 방치형 키우기 RPG입니다. 환생할 때마다 다음 생의 무기를 고르고, 기획 밸런스를 시뮬레이터로 맞췄습니다.</p>
             <span class="proj-role">1인 개발 · Android · PC · 2026.11.24 ~ 12.03</span>
             <div class="tagrow"><span>Idle RPG</span><span>Rebirth</span><span>Balance</span><span>Solo</span></div>
-            <div class="proj-facts"><span>플레이 영상 5개</span><span>AI · Claude Code</span></div>
+            <div class="proj-facts"><span>플레이 영상 8개</span><span>AI · Claude Code</span></div>
             <span class="proj-open">자세히 보기 ▸</span>
           </div>
         </button>
@@ -1641,12 +1640,12 @@ var PROJECTS = {
     keyArt: 'reborn_title', keyArtRatio: '16/9',
     tagline: '무기로 다시 태어나 원시 시대부터 미래 시대까지 사냥하는 방치형 RPG. 환생할 때마다 다음 생의 무기를 직접 고릅니다',
     intro: '『전생했더니 검이었습니다』에서 출발한 1인 개발 방치형 키우기 RPG입니다. 주인공은 사람이 아니라 무기이고, 환생은 숫자를 처음으로 돌리는 버튼이 아니라 다음 생의 무기를 후보 3개 중에서 고르는 선택으로 바꿨습니다. 기본 공격, 공격 확장, 환생, 영구 강화를 기획하고 규칙과 밸런스를 맞췄습니다. 밸런스 수치는 자동 플레이 시뮬레이터를 기준으로 맞췄습니다.',
-    spec: [['기간','2026.11.24 ~ 12.03'],['엔진','Unity 6000.3.23f1 · URP'],['플랫폼','Android 세로 · PC'],['팀','1인 개발'],['상태','개발 완료 (미출시)']],
+    spec: [['기간','2026.11.24 ~ 12.03'],['엔진','Unity 6000.3.23f1 · URP'],['플랫폼','Android 세로 · PC'],['팀','1인 개발']],
     sections: [
+      { id:'clips', icon:'▶', label:'플레이 영상', html:
+        '<div class="dgallery dvids tall rb-big"><figure class="dvidf"><video class="dvid" muted loop playsinline preload="none" data-src="video/reborn_attack.mp4" style="aspect-ratio:9 / 16" aria-label="기본 공격 · 자동 사냥하며 골드로 강화"></video><figcaption>기본 공격 · 자동 사냥하며 골드로 강화</figcaption></figure><figure class="dvidf"><video class="dvid" muted loop playsinline preload="none" data-src="video/reborn_expand.mp4" style="aspect-ratio:9 / 16" aria-label="공격 확장 · 카드 소환, 3장 합성, 슬롯 장착"></video><figcaption>공격 확장 · 카드 소환, 3장 합성, 슬롯 장착</figcaption></figure><figure class="dvidf"><video class="dvid" muted loop playsinline preload="none" data-src="video/reborn_rebirth.mp4" style="aspect-ratio:9 / 16" aria-label="환생 · 다음 생의 무기를 3개 중에서 선택"></video><figcaption>환생 · 다음 생의 무기를 3개 중에서 선택</figcaption></figure><figure class="dvidf"><video class="dvid" muted loop playsinline preload="none" data-src="video/reborn_upgrade.mp4" style="aspect-ratio:9 / 16" aria-label="환생 확장 · 환생 포인트로 영구 강화"></video><figcaption>환생 확장 · 환생 포인트로 영구 강화</figcaption></figure><figure class="dvidf"><video class="dvid" muted loop playsinline preload="none" data-src="video/reborn_boss.mp4" style="aspect-ratio:9 / 16" aria-label="시대 보스 · 제한 시간 안에 처치"></video><figcaption>시대 보스 · 제한 시간 안에 처치</figcaption></figure><figure class="dvidf"><video class="dvid" muted loop playsinline preload="none" data-src="video/reborn_skills.mp4" style="aspect-ratio:9 / 16" aria-label="자동 스킬 · 운석, 낙뢰, 얼음비"></video><figcaption>자동 스킬 · 운석, 낙뢰, 얼음비</figcaption></figure><figure class="dvidf"><video class="dvid" muted loop playsinline preload="none" data-src="video/reborn_offline.mp4" style="aspect-ratio:9 / 16" aria-label="방치 보상 · 자리를 비운 동안의 골드"></video><figcaption>방치 보상 · 자리를 비운 동안의 골드</figcaption></figure><figure class="dvidf"><video class="dvid" muted loop playsinline preload="none" data-src="video/reborn_quest.mp4" style="aspect-ratio:9 / 16" aria-label="반복 퀘스트 · 보상으로 보석"></video><figcaption>반복 퀘스트 · 보상으로 보석</figcaption></figure></div><style>.dgallery.dvids.tall.rb-big{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.rb-big .dvidf video{width:100%;height:auto;max-height:none}.rb-big figcaption{font-size:14px}@media (max-width:640px){.dgallery.dvids.tall.rb-big{grid-template-columns:1fr}}</style>' },
       { id:'intent', icon:'01', label:'기획 의도', html:
         '<p>방치형의 환생은 보통 숫자를 처음으로 돌리는 버튼입니다. 그러면 환생이 매번 같은 반복으로 느껴집니다. 그래서 환생을 <b>다음 생에 어떤 무기로 태어날지 고르는 순간</b>로 만들었습니다. 시대 보스를 잡을수록 더 높은 시대의 무기가 후보에 올라옵니다.</p>' },
-      { id:'clips', icon:'▶', label:'플레이 영상', html:
-        '<div class="dgallery dvids tall"><figure class="dvidf"><video class="dvid" muted loop playsinline preload="none" data-src="video/reborn_stone.mp4" style="aspect-ratio:9 / 16" aria-label="원시 시대 · 돌도끼와 불꽃 정령 자동 사냥"></video><figcaption>원시 시대 · 돌도끼와 불꽃 정령 자동 사냥</figcaption></figure><figure class="dvidf"><video class="dvid" muted loop playsinline preload="none" data-src="video/reborn_era.mp4" style="aspect-ratio:9 / 16" aria-label="중세 시대 · 원거리 무기와 정령 두 종"></video><figcaption>중세 시대 · 원거리 무기와 정령 두 종</figcaption></figure><figure class="dvidf"><video class="dvid" muted loop playsinline preload="none" data-src="video/reborn_skills.mp4" style="aspect-ratio:9 / 16" aria-label="자동 스킬 · 운석, 낙뢰, 얼음비"></video><figcaption>자동 스킬 · 운석, 낙뢰, 얼음비</figcaption></figure><figure class="dvidf"><video class="dvid" muted loop playsinline preload="none" data-src="video/reborn_boss.mp4" style="aspect-ratio:9 / 16" aria-label="10층 시대 보스전"></video><figcaption>10층 시대 보스전</figcaption></figure><figure class="dvidf"><video class="dvid" muted loop playsinline preload="none" data-src="video/reborn_third.mp4" style="aspect-ratio:9 / 16" aria-label="미래 시대 · 3인칭 시점"></video><figcaption>미래 시대 · 3인칭 시점</figcaption></figure></div>' },
       { id:'loop', icon:'02', label:'코어 루프 설계', html:
         '<div class="dcards">' +
         '<div><b>기본 공격</b><span>시작 무기 돌도끼를 골드로 강화. 레벨마다 피해 ×1.1, Lv.10·25·50·100·200을 넘으면 ×2. 자리를 비운 시간도 최대 8시간까지 골드로 받습니다.</span></div>' +
