@@ -2468,5 +2468,242 @@ PROJECTS.maple.facts = {
   window.addEventListener('load', function () { ST.refresh(); });
 })();
 </script>
+<!-- ══ 스텔라 루미네 캐릭터 상호작용 (시안) ══ -->
+<style>
+
+/* 하단 도트 걷기 */
+.walk-char img{display:none}
+.walk-char{width:calc(100% - 72px)!important}
+.sl-walk{position:absolute;left:0;bottom:-6px;width:72px;height:100px;background:url(img/ariel_dot_walk.png) 0 0/576px 100px no-repeat;image-rendering:pixelated;transform:scaleX(var(--face,1));filter:drop-shadow(0 2px 4px rgba(0,0,0,.7))}
+@media (max-width:640px){.sl-walk{width:36px;height:50px;background-size:288px 50px}}
+
+/* 상세 창: 스텔라 루미네 밤하늘 */
+.overlay{--primary:#e8c77e;--accent:#a9c6ff;--line:rgba(214,182,112,.26);--panel:rgba(16,24,58,.88);--panel-2:rgba(22,31,70,.92);--card-radius:12px;background:linear-gradient(rgba(5,8,26,.72),rgba(5,8,26,.88)),url(img/stella_key.webp) center/cover!important}
+.project-detail{width:min(1720px,100%)!important;background:rgba(9,14,40,.92)!important;border-color:rgba(214,182,112,.45)!important;box-shadow:0 30px 80px rgba(0,0,0,.55)}
+.detail-menu{background:linear-gradient(180deg,#111a45,#0a1030)!important;border-right-color:rgba(214,182,112,.28)!important}
+.detail-menu button[aria-current="true"]{background:rgba(232,199,126,.14)!important}
+.detail-menu button:hover{background:rgba(169,198,255,.12)!important}
+.detail-hero{border-color:rgba(214,182,112,.4)!important}
+.detail-hero-body{background:linear-gradient(135deg,rgba(17,26,66,.98),rgba(10,16,46,.95))!important}
+.overlay .dpanel,.overlay .dstep,.overlay .dspec div,.overlay .dcards>div,.overlay .dtable td,.overlay .dtable th,.overlay .dfacts,.overlay .dwhy,.overlay .dsplit>div,.overlay .dlog>div,.overlay .dnext button,.overlay .states span,.overlay .dcode{background-color:rgba(17,26,62,.82)!important;border-color:rgba(214,182,112,.22)!important}
+.overlay .dsec>h3{border-color:rgba(214,182,112,.35)!important}
+.icon-close{background:#16204f!important;border-color:rgba(214,182,112,.4)!important}
+
+/* 상세 창의 플레이 영상 크게 */
+.overlay .detail-content .dvids{grid-template-columns:minmax(0,1fr)!important;gap:22px}
+.overlay .detail-content .dvids.tall{grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr))!important}
+.overlay .detail-content .dvid{width:100%!important;max-width:none!important;max-height:82vh}
+.overlay .detail-content .dclip.tall .dclip-box{max-width:min(520px,100%)}
+.overlay .dvidf figcaption{font-size:13.5px}
+
+/* 배경: 스텔라 루미네의 밤하늘 */
+#stage{background:linear-gradient(180deg,rgba(7,11,34,.55),rgba(7,11,34,.82) 60%,rgba(5,8,24,.95)),url(img/stella_key.webp) center top/cover no-repeat!important}
+#stage>*{display:none!important}
+#stage::after{content:"";position:absolute;inset:0;background-image:radial-gradient(1.5px 1.5px at 20px 30px,#fff6d8,transparent),radial-gradient(1px 1px at 140px 90px,#cfe0ff,transparent),radial-gradient(1.5px 1.5px at 230px 190px,#fff,transparent),radial-gradient(1px 1px at 90px 220px,#ffe6b0,transparent);background-size:260px 260px;animation:sl-twinkle 4s ease-in-out infinite alternate}
+@keyframes sl-twinkle{from{opacity:.25}to{opacity:.75}}
+.hero{background:linear-gradient(90deg,rgba(6,10,30,.94) 22%,rgba(6,10,30,.62) 55%,rgba(6,10,30,.3)),url(img/stella_key.webp) center 35%/cover no-repeat!important}
+.block-card{background-color:rgba(12,18,46,.86)!important;border-color:rgba(214,182,112,.28)!important}
+@media (min-width:1280px) and (max-width:1900px){body:not(.sl-off) .block-board{padding-right:280px}}
+@media (prefers-reduced-motion:reduce){#stage::after{animation:none}}
+#sl-guide{position:fixed;right:0;width:420px;height:600px;z-index:34;pointer-events:none;transition:opacity .3s}
+#sl-guide canvas{display:block;filter:brightness(1.1) saturate(1.08) drop-shadow(0 0 2px rgba(215,230,255,.6)) drop-shadow(0 0 13px rgba(140,175,255,.36))}
+#sl-bubble{position:absolute;right:60%;top:18%;max-width:190px;padding:8px 12px;border-radius:12px;background:#f4efe2;color:#1a1f3e;font-size:13px;line-height:1.45;white-space:nowrap;opacity:0;transform:translateY(6px);transition:opacity .25s,transform .25s}
+#sl-bubble.on{opacity:1;transform:none}
+#sl-fx{position:fixed;inset:0;z-index:36;pointer-events:none}
+.sl-hit{box-shadow:0 0 0 2px #cfe4ff,0 0 34px 8px rgba(110,170,255,.65)!important;transition:box-shadow .2s}
+#sl-toggle{position:fixed;right:12px;bottom:72px;z-index:37;padding:6px 12px;border-radius:999px;border:1px solid #35455f;background:rgba(8,12,26,.9);color:#dbe4f5;font-size:12px;cursor:pointer}
+body.sl-off #sl-guide,body.sl-off #sl-fx,body.locked #sl-guide,body.locked #sl-fx,body.locked #sl-toggle{display:none}
+@media (max-width:900px){#sl-guide,#sl-fx,#sl-toggle{display:none}}
+</style>
+<script src="img/ariel_model.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
+
+<!-- 켜기/끄기 버튼 -->
+<script>
+(function () {
+  var off = false;
+  try { off = localStorage.getItem('sl-off') === '1'; } catch (e) {}
+  document.body.classList.toggle('sl-off', off);
+  var btn = document.createElement('button');
+  btn.id = 'sl-toggle'; btn.type = 'button';
+  function label() { btn.textContent = document.body.classList.contains('sl-off') ? '캐릭터 켜기' : '캐릭터 끄기'; }
+  btn.onclick = function () {
+    var v = document.body.classList.toggle('sl-off');
+    try { localStorage.setItem('sl-off', v ? '1' : '0'); } catch (e) {}
+    label();
+  };
+  label(); document.body.appendChild(btn);
+
+})();
+</script>
+
+<!-- 하단 도트 걷기: 스크롤하는 동안 걷고, 멈추면 선다 -->
+<script>
+(function () {
+  var walker = document.getElementById('walker'), host = document.getElementById('walk-char');
+  if (!walker || !host) return;
+  var el = document.createElement('div'); el.className = 'sl-walk'; host.appendChild(el);
+  var frame = 3, last = 0;
+  (function tick(t) {
+    var moving = walker.classList.contains('is-walking');
+    if (!moving) frame = 3;
+    else if (t - last > 90) { frame = (frame + 1) % 8; last = t; }
+    el.style.backgroundPositionX = (-frame * el.offsetWidth) + 'px';
+    requestAnimationFrame(tick);
+  })(0);
+})();
+</script>
+
+<!-- 1·2·4. 3D 아리엘 -->
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+
+const ok = !matchMedia('(prefers-reduced-motion: reduce)').matches && innerWidth > 900 && window.ARIEL_GLB;
+if (ok) start();
+
+async function start() {
+  const H = Math.min(980, innerHeight - 80), W = Math.round(H * 0.7);
+  const shell = document.querySelector('.block-board');
+  const margin = shell ? Math.max(0, innerWidth - shell.getBoundingClientRect().right) : 0;
+  const sizeCss = `width:${W}px;height:${H}px;top:${Math.round((innerHeight - H) / 2)}px;right:${Math.round(Math.max(-W * 0.16, margin / 2 - W / 2))}px`;
+  const box = document.createElement('div'); box.id = 'sl-guide'; box.setAttribute('aria-hidden', 'true'); box.style.cssText = sizeCss;
+  const bubble = document.createElement('div'); bubble.id = 'sl-bubble';
+  const fx = document.createElement('canvas'); fx.id = 'sl-fx';
+  const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+  renderer.setPixelRatio(Math.min(2, devicePixelRatio)); renderer.setSize(W, H);
+  box.append(renderer.domElement, bubble); document.body.append(box, fx);
+
+  const scene = new THREE.Scene();
+  const VH = 1.5, VW = VH * W / H;
+  const cam = new THREE.OrthographicCamera(-VW / 2, VW / 2, VH / 2, -VH / 2, 0.1, 20);
+  cam.position.set(0, 0.49, 5);
+
+  const bytes = Uint8Array.from(atob(window.ARIEL_GLB), c => c.charCodeAt(0));
+  const gltf = await new GLTFLoader().parseAsync(bytes.buffer, '');
+  const root = new THREE.Group(); root.add(gltf.scene); scene.add(root);
+  gltf.scene.traverse(o => {
+    if (!o.isMesh) return;
+    o.frustumCulled = false;
+    o.material = new THREE.MeshBasicMaterial({ map: o.material.map, color: o.material.map ? 0xffffff : o.material.color, side: THREE.DoubleSide, alphaTest: 0.4 });
+    o.material.color.multiplyScalar(1.5);
+  });
+  const head = gltf.scene.getObjectByName('CC_Base_Head');
+  const wandRoot = gltf.scene.getObjectByName('ArielWand');
+  let wand = null; wandRoot && wandRoot.traverse(o => { if (o.isMesh && !wand) wand = o; });
+  const tipLocal = new THREE.Vector3();
+  if (wand) {
+    const p = wand.geometry.attributes.position, v = new THREE.Vector3();
+    for (let i = 0; i < p.count; i++) if (v.fromBufferAttribute(p, i).lengthSq() > tipLocal.lengthSq()) tipLocal.copy(v);
+  }
+
+  const mixer = new THREE.AnimationMixer(gltf.scene);
+  const act = {};
+  gltf.animations.forEach(c => act[c.name] = mixer.clipAction(c));
+  act.Idle.play();
+  let current = act.Idle;
+  function play(name) {
+    const a = act[name]; if (!a || a === current) return;
+    a.reset(); a.setLoop(name === 'Idle' ? THREE.LoopRepeat : THREE.LoopOnce); a.clampWhenFinished = true;
+    a.play(); current.crossFadeTo(a, 0.18, false); current = a;
+  }
+  mixer.addEventListener('finished', () => play('Idle'));
+
+  let sayTimer;
+  function say(text) {
+    bubble.textContent = text; bubble.classList.add('on');
+    clearTimeout(sayTimer); sayTimer = setTimeout(() => bubble.classList.remove('on'), 2800);
+  }
+
+  // 1. 구역에 도착하면 지팡이로 가리킨다
+  const LINES = { what: '제가 한 기획이에요', data: '데이터와 문서예요', featured: '대표 게임이에요', projects: '만든 게임들이에요', builds: '직접 받아서 해 보세요', about: '이런 개발자예요',
+    skills: '다룰 수 있는 기술이에요', ai: 'AI는 이렇게 써요', clips: '플레이 영상이에요', contact: '연락 기다릴게요' };
+  let section = '', yaw = 0, wantYaw = 0, busy = false, turnBack;
+  const spy = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting || e.target.id === section || busy) return;
+    section = e.target.id; say(LINES[section]); play('Explain');
+    wantYaw = -0.18; clearTimeout(turnBack); turnBack = setTimeout(() => { if (!busy) wantYaw = 0; }, 2400);
+  }), { rootMargin: '-45% 0px -50% 0px' });
+  Object.keys(LINES).forEach(id => { const el = document.getElementById(id); el && spy.observe(el); });
+
+  // 4. 시선 따라오기, 클릭하면 인사
+  const mouse = { x: innerWidth / 2, y: innerHeight / 2 };
+  addEventListener('pointermove', e => { mouse.x = e.clientX; mouse.y = e.clientY; }, { passive: true });
+  addEventListener('click', e => {
+    if (busy || document.body.classList.contains('sl-off') || e.target.closest('a,button,video,input')) return;
+    const r = box.getBoundingClientRect();
+    if (e.clientX > r.left + W * 0.28 && e.clientX < r.right - W * 0.28 && e.clientY > r.top + 40 && e.clientY < r.bottom - 20) {
+      play('Jump'); say(['앗, 깜짝이야!', '안녕하세요!', '구경 잘 하고 있나요?'][Math.floor(Math.random() * 3)]);
+    }
+  });
+
+  // 2. 마법으로 카드 열기
+  let pass = false, beam = null;
+  document.addEventListener('click', e => {
+    const card = e.target.closest('.proj[data-open], .clipcard[data-open], .specbtn[data-open], .pill-solid[data-open]');
+    if (!card || pass || document.body.classList.contains('sl-off') || innerWidth <= 900) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    if (busy) return;
+    busy = true; clearTimeout(turnBack);
+    const r = card.getBoundingClientRect(), g = box.getBoundingClientRect();
+    const tx = r.left + r.width / 2, ty = r.top + r.height / 2;
+    wantYaw = Math.max(-1.35, Math.min(1.35, Math.atan2(tx - (g.left + W / 2), 360)));
+    current.stop(); current = act.Idle; current.play(); play('Attack');
+    setTimeout(() => { beam = { tx, ty, t0: performance.now() }; card.classList.add('sl-hit'); }, 470);
+    setTimeout(() => {
+      card.classList.remove('sl-hit'); beam = null; busy = false; wantYaw = 0;
+      pass = true; card.click(); pass = false;
+    }, 900);
+  }, true);
+
+  function drawFx(now) {
+    if (fx.width !== innerWidth || fx.height !== innerHeight) { fx.width = innerWidth; fx.height = innerHeight; }
+    const c = fx.getContext('2d'); c.clearRect(0, 0, fx.width, fx.height);
+    if (!beam || !wand) return;
+    const v = wand.localToWorld(tipLocal.clone()).project(cam), r = box.getBoundingClientRect();
+    const x0 = r.left + (v.x + 1) / 2 * W, y0 = r.top + (1 - v.y) / 2 * H;
+    const u = Math.min(1, (now - beam.t0) / 180), x1 = x0 + (beam.tx - x0) * u, y1 = y0 + (beam.ty - y0) * u;
+    c.lineCap = 'round'; c.shadowColor = '#6aa8ff'; c.shadowBlur = 24;
+    [[14, 'rgba(110,170,255,.55)'], [5, '#eaf4ff']].forEach(([w, col]) => {
+      c.lineWidth = w; c.strokeStyle = col; c.beginPath(); c.moveTo(x0, y0); c.lineTo(x1, y1); c.stroke();
+    });
+    const R = u < 1 ? 12 : 34 + 8 * Math.sin(now / 40);
+    c.fillStyle = '#fff'; c.beginPath();
+    for (let i = 0; i < 8; i++) {
+      const a = i * Math.PI / 4, d = i % 2 ? R * 0.16 : R;
+      c.lineTo(x1 + d * Math.cos(a), y1 + d * Math.sin(a));
+    }
+    c.fill();
+  }
+
+  const clock = new THREE.Clock();
+  const qOff = new THREE.Quaternion(), qParent = new THREE.Quaternion(), eul = new THREE.Euler(0, 0, 0, 'YXZ');
+  let gx = 0, gy = 0;
+  const clean = head ? head.quaternion.clone() : null;
+  renderer.setAnimationLoop(() => {
+    const dt = Math.min(0.05, clock.getDelta()), now = performance.now();
+    if (document.hidden || document.body.classList.contains('sl-off') || document.body.classList.contains('locked')) return;
+    box.style.transform = `translateY(${Math.sin(now / 1100) * 3}px)`;
+    yaw += (wantYaw - yaw) * Math.min(1, dt * 10);
+    root.rotation.set(0, yaw, 0);
+    if (head) head.quaternion.copy(clean);
+    mixer.update(dt);
+    if (head) clean.copy(head.quaternion);
+    if (head && !busy) {
+      const r = box.getBoundingClientRect();
+      const dx = Math.max(-1, Math.min(1, (mouse.x - (r.left + W / 2)) / 600));
+      const dy = Math.max(-1, Math.min(1, (mouse.y - (r.top + H * 0.3)) / 500));
+      gx += (dx - gx) * Math.min(1, dt * 6); gy += (dy - gy) * Math.min(1, dt * 6);
+      scene.updateMatrixWorld();
+      eul.set(gy * 0.35, gx * 0.7 - yaw * 0.5, 0); qOff.setFromEuler(eul);
+      head.parent.getWorldQuaternion(qParent);
+      head.quaternion.premultiply(qParent).premultiply(qOff).premultiply(qParent.clone().invert());
+    }
+    renderer.render(scene, cam);
+    drawFx(now);
+  });
+  window.__sl = { play, say, ready: true };
+}
+</script>
 </body>
 </html>
