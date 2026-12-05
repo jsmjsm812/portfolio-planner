@@ -2633,7 +2633,7 @@ async function start() {
     if (busy || document.body.classList.contains('sl-off') || e.target.closest('a,button,video,input')) return;
     const r = box.getBoundingClientRect();
     if (e.clientX > r.left + W * 0.28 && e.clientX < r.right - W * 0.28 && e.clientY > r.top + 40 && e.clientY < r.bottom - 20) {
-      play('Jump'); say(['앗, 깜짝이야!', '안녕하세요!', '구경 잘 하고 있나요?'][Math.floor(Math.random() * 3)]);
+      play('Wave'); say(['반가워요!', '안녕하세요!', '구경 잘 하고 있나요?'][Math.floor(Math.random() * 3)]);
     }
   });
 
