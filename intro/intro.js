@@ -1,9 +1,10 @@
-// First visit: the Ball Knight rolls along a level road past the projects, through the castle gate, onto the page.
+// Every visit: the Ball Knight rolls along a level road past the projects, through the castle gate, onto the page.
 // The camera only slides sideways, never turns or tilts, so that nobody gets dizzy. It lingers at each big screen,
 // where the title picture gives way to a few seconds of that game being played.
 // The page itself lies under this canvas. The gateway is drawn as a hole, so what shows behind the opening doors is the real site.
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { makeCast } from './cast.js';
 
 const GAP = 19, SCALE = 4.2; // metres between projects, castle size
 const PROJECTS = [ // in the order they were made
@@ -11,12 +12,12 @@ const PROJECTS = [ // in the order they were made
   { title: 'lg_title', play: 'gladiator', name: '라스트 글래디에이터', when: '2026.05.28 ~ 06.26', line: '0.4초 안에 받아치는 패링 액션', sky: [0x7c4a26, 0xf4d3a0, 0xb48c58, 0xff3a2a], stars: 0 },
   { title: 'wc_title', play: 'chronicle', name: '위치 크로니클', when: '2026.06.29 ~ 08.14', line: '농사와 낚시, 연금술에 마법 전투까지 있는 3D 라이프 시뮬레이션', sky: [0x141a52, 0x8d7be6, 0x3c7a6c, 0xc0a8ff], stars: 1 },
   { title: 'kingdom_title', play: 'kingdom', name: '작은 왕국', when: '2026.08.25 ~ 09.06', line: '레벨업 없이 합성만으로 강해지는 타워 디펜스', sky: [0x3f9fe0, 0xe2f6ff, 0x74c24c, 0xffd84a], stars: 0 },
-  { title: 'mawang_title_v2', play: 'mawang', name: '용사 때문에 레벨업', when: '2026.09.07 ~ 10.16', line: '마왕이 되어 쳐들어오는 용사를 막는 역방향 타워 디펜스', sky: [0x24081a, 0xc8343a, 0x47202a, 0xff5a3a], stars: 0.3 },
+  { title: 'mawang_title_v2', play: 'mawang', name: '용사 때문에 레벨업', when: '2026.09.07 ~ 10.16', line: '마왕이 되어 쳐들어오는 용사를 막는 역방향 타워 디펜스', sky: [0x24081a, 0xc8343a, 0x9a4a56, 0xff5a3a], stars: 0.3 },
   { title: 'reborn_title', play: 'reborn', name: '환생했더니 무기였습니다', when: '2026.11.24 ~ 12.03', line: '원시부터 미래까지, 다섯 시대의 무기로 다시 태어나는 RPG', sky: [0x14257a, 0x7fdcff, 0x3f9a78, 0x5af0e0], stars: 0.6 },
   { title: 'ball_knight_title_v4', play: 'ballknight', name: '볼 나이트', when: '2026.12.09 ~ 개발 중', line: '공이 된 용사가 여섯 월드를 구르는 로그라이트 핀볼', sky: [0x1f5a80, 0xffc78a, 0x5f9a4a, 0xffc63d], stars: 0 },
 ];
 const DUSK = { sky: [0x1a1038, 0xff9466, 0x4d4670, 0xffc63d], stars: 0.8 };
-const at = i => i * GAP, which = play => PROJECTS.findIndex(p => p.play === play), GATE = at(PROJECTS.length - 1) + 22, WIDE = 15, HIGH = WIDE * 9 / 16, SCREEN_Y = 2.1 + HIGH / 2, SCREEN_Z = -3;
+const at = i => i * GAP, which = play => PROJECTS.findIndex(p => p.play === play), GATE = at(PROJECTS.length - 1) + 22, WIDE = 15, HIGH = WIDE * 9 / 16, SCREEN_Y = 2.1 + HIGH / 2, SCREEN_Z = -3, EYE = 4.75;
 
 const root = document.documentElement, box = document.getElementById('intro');
 if (box && root.classList.contains('intro-on')) run().catch(finish);
@@ -60,11 +61,11 @@ async function run() {
   };
   const ready = Promise.all([
     new GLTFLoader().loadAsync('intro/intro.glb'), pixels('intro/grass.png', 200), pixels('intro/planks.png'), pixels('intro/blocks.png', 90, 1.5),
-    Promise.all(['stone_axe', 'longsword', 'musket', 'railgun'].map(n => pixels('img/reborn_ic_' + n + '.webp'))),
+    load.loadAsync('intro/cast.webp'),
     Promise.all(PROJECTS.map(p => load.loadAsync('img/' + p.title + '.webp'))),
   ]);
   const late = new Promise((_, no) => setTimeout(() => no(new Error('slow network')), film ? 60000 : 6000)); // nobody should wait for a greeting
-  const [gltf, grass, wood, stone, arms, pictures] = await Promise.race([ready, late]);
+  const [gltf, grass, wood, stone, castSheet, pictures] = await Promise.race([ready, late]);
   if (!root.classList.contains('intro-on')) return; // skipped while loading
 
   const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, preserveDrawingBuffer: !!film });
@@ -134,14 +135,35 @@ async function run() {
     return { video, play, from: whenAt(at(i) - 3.2), went: false };
   });
 
-  // a few things from each game beside its screen. They hop once as the ball rolls by.
-  const things = [], put = (play, name, x, size, turn = 0) => { const m = part(name, at(which(play)) + x, 0, SCREEN_Z + 1.5 + 0.4 * noise(x), size, turn); things.push({ m, size }); };
-  for (const x of [-8.6, -6.6, 6.8, 8.9]) { put('ballknight', 'MushDrummer', x, 1.7); put('mawang', 'Knight', x, 1.35, x < 0 ? 0.5 : -0.5); put('maple', 'HelmetSlime', x, 1.6, x < 0 ? 0.4 : -0.4); }
-  put('kingdom', 'MapHouse0', -8.2, 0.7); put('kingdom', 'MapHouse0', -5.6, 0.7); put('kingdom', 'MapHouse1', 7.6, 0.85);
-  for (const x of [-8.8, -7, 7, 8.8]) put('chronicle', 'KitFern', x, 1.9, x);
-  for (const x of [-8.4, 8.4]) put('gladiator', 'MapLantern', x, 2.4);
-  arms.forEach((map, n) => { const m = add(new THREE.PlaneGeometry(2.1, 2.1), flat({ map, alphaTest: 0.4, side: THREE.DoubleSide }), at(which('reborn')) + [-8.6, -6.4, 6.4, 8.6][n], 1.05, SCREEN_Z + 1.6); things.push({ m, size: 1, lift: 1.05 }); });
-  for (let i = 0; i < 70; i++) { const x = -26 + i * 2.6; if (Math.abs(x - GATE) > 9) part('KitFern', x, 0, -9 - 20 * noise(i), 2 + 2 * noise(i + 90), i); }
+  // what happens in front of each screen. Ball Knight's own scene is in 3D: one monster of every world, and balls bouncing between them.
+  const cast = makeCast(castSheet, scene, play => at(which(play)), SCREEN_Z + 1.5), arrives = PROJECTS.map((_, i) => whenAt(at(i) - 8));
+  const home = at(which('ballknight')), monsters = [['MushDrummer', -4.6, 1.8], ['DrumBones', -2.2, 1.55], ['DiverOctopus', 0.2, 1.8], ['YetiCub', 2.5, 2.1], ['ForgeSalamander', 4.8, 1.8], ['DemonKing', 8, 0.95]].map(([n, x, size]) => ({ m: part(n, home + x, 0, SCREEN_Z + 1.6, size), x, size }));
+  const BEAT = 0.62, balls = [0, 2, 4].map(first => ({ m: part('KnightBall', 0, 0, 0, 0.62), first })), END = monsters.length - 1;
+  const bounce = n => { const k = ((n % (2 * END)) + 2 * END) % (2 * END); return k > END ? 2 * END - k : k; }; // there and back along the row
+  const TOP = [1.8, 1.9, 1.9, 1.75, 1.85, 3.1];
+  const pinball = t => {
+    const hit = monsters.map(() => 0);
+    balls.forEach(({ m, first }) => {
+      const n = t / BEAT + first, i = Math.floor(n), c = n - i, a = bounce(i), b = bounce(i + 1);
+      m.position.set(home + monsters[a].x + (monsters[b].x - monsters[a].x) * c, TOP[a] + (TOP[b] - TOP[a]) * c + 0.3 + 4 * c * (1 - c), SCREEN_Z + 1.9); m.rotation.set(0, 0, -t * 9);
+      hit[a] = Math.max(hit[a], 1 - c * 2.6);
+    });
+    monsters.forEach(({ m, size }, i) => { const k = Math.max(0, hit[i]); m.scale.set(size * (1 + 0.2 * k), size * (1 - 0.24 * k), size * (1 + 0.2 * k)); m.rotation.z = 0.05 * Math.sin(t * 4 + i); });
+  };
+  // behind the screens, what grows or stands in that game's world
+  const rock = matte({ map: stone.clone(), color: 0xe6cfa6 }), thorn = matte({ color: 0x5a2436, flatShading: true }), crystal = matte({ color: 0x6fe6e0, emissive: 0x1f6f78, flatShading: true });
+  rock.map.repeat.set(3, 1); rock.map.needsUpdate = true;
+  const column = new THREE.CylinderGeometry(0.75, 0.85, 1, 10), slab = new THREE.BoxGeometry(2.3, 0.5, 2.3), spike = new THREE.ConeGeometry(0.8, 1, 5), gemstone = new THREE.OctahedronGeometry(1);
+  const props = {
+    maple: (x, z, r) => part('HollowLog', x, 0, z, 2.2 + r, r * 6),
+    gladiator: (x, z, r) => { const h = 4 + 5 * r; add(column, rock, x, h / 2, z).scale.y = h; add(slab, rock, x, h + 0.2, z); add(slab, rock, x, 0.2, z); },
+    chronicle: (x, z, r) => part('MapHouse0', x, 0, z, 1.5 + 0.6 * r, r - 0.5),
+    kingdom: (x, z, r) => part('MapHouse0', x, 0, z, 1.3 + 0.5 * r, 0.5 - r),
+    mawang: (x, z, r) => { const h = 3 + 5 * r, m = add(spike, thorn, x, h / 2 - 0.2, z); m.scale.y = h; m.rotation.set(0, r * 9, (r - 0.5) * 0.5); },
+    reborn: (x, z, r) => { const m = add(gemstone, crystal, x, 1.4 + r, z); m.scale.set(0.8 + 0.5 * r, 2 + 1.6 * r, 0.8 + 0.5 * r); m.rotation.set(0, r * 9, (r - 0.5) * 0.6); },
+    ballknight: (x, z, r) => part('KitFern', x, 0, z, 2 + 2 * r, r * 9),
+  };
+  PROJECTS.forEach((p, i) => { for (let k = 0; k < 7; k++) { const r = noise(i * 9 + k), x = at(i) - GAP / 2 + (k + 0.5) * GAP / 7; if (GATE - x > 9) props[p.play](x + r, -9 - 14 * noise(i * 7 + k + 50), r); } });
 
   // the castle, and in its gateway two doors in front of the hole
   const FLOOR = 0.32 * SCALE, back = -5.5, face = back + 0.78 * SCALE;
@@ -169,7 +191,7 @@ async function run() {
   const title = document.getElementById('intro-title'), [name, period, line] = title.children; let shown = -1, far = 1;
   const fit = () => {
     renderer.setSize(innerWidth, innerHeight); cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix(); sky.uniforms.grain.value = Math.max(2, Math.round(innerHeight * renderer.getPixelRatio() / 300));
-    far = Math.max((WIDE + 1.2) / cam.aspect, 13.6) / 2 / Math.tan(Math.PI / 9); // as close as the whole screen, or its height with the road, allows
+    far = Math.max((WIDE + 1.2) / cam.aspect, 14.4) / 2 / Math.tan(Math.PI / 9); // as close as the whole screen, or its height with the road, allows
   };
   fit(); addEventListener('resize', fit);
   pictures.forEach(p => renderer.initTexture(p)); // so that no picture stutters into view
@@ -178,7 +200,7 @@ async function run() {
   const turn = new THREE.Quaternion(), axis = new THREE.Vector3(), mouth = FLOOR + H * 0.6, opening = whenAt(GATE - 5), R = 1.02;
   function frame(t) {
     const u = whereAt(t), into = step(t, RIDE - 0.1, LENGTH - 0.05), enter = step(t, RIDE - 0.9, RIDE + 0.7);
-    cam.position.set(u, 5.2 + (mouth - 5.2) * into, SCREEN_Z + far + (face + 0.07 - SCREEN_Z - far) * into); // straight on, always
+    cam.position.set(u, EYE + (mouth - EYE) * into, SCREEN_Z + far + (face + 0.07 - SCREEN_Z - far) * into); // straight on, always
     sky.uniforms.stars.value = mood(u); sky.uniforms.high.value.copy(now[0]); sky.uniforms.low.value.copy(now[1]); sky.uniforms.land.value.copy(now[2]);
     scene.fog.color.copy(now[1]); ground.material.color.copy(now[2]).multiplyScalar(1.7); air.color.copy(now[1]).lerp(new THREE.Color(0xffffff), 0.6); dome.position.copy(cam.position);
 
@@ -186,7 +208,7 @@ async function run() {
     const x = u + 1.6 * (1 - step(u, GATE - 7, GATE - 1)), z = 0.6 - enter * 4;
     ball.position.set(x, R + FLOOR * step(enter, 0.1, 0.5), z);
     ball.quaternion.setFromAxisAngle(axis.set(1, 0, 0), (z - 0.6) / R).multiply(turn.setFromAxisAngle(axis.set(0, 0, 1), -x / R)); ball.visible = enter < 1;
-    for (const { m, size, lift = 0 } of things) { const d = (x - m.position.x) / 2.4, k = d > 0 && d < 1 ? Math.sin(Math.PI * d) : 0; m.position.y = lift + 0.55 * k; m.scale.set(size * (1 - 0.08 * k), size * (1 + 0.14 * k), size * (1 - 0.08 * k)); }
+    PROJECTS.forEach((p, i) => cast(p.play, t - arrives[i], Math.abs(u - at(i)) < 15)); pinball(t);
 
     let near = -1; const seeks = [];
     boards.forEach((b, i) => {
