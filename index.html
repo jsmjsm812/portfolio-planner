@@ -558,6 +558,10 @@ a.stove-live:hover { background: rgba(94, 227, 138, .22); }
   transition: transform .2s, border-color .2s;
 }
 .proj:hover { transform: translateY(-4px); border-color: var(--primary); }
+/* 카드 전체가 버튼이라 플레이 링크는 카드 밖에 두고 아래쪽에 겹친다 */
+.proj-cell { position: relative; display: grid; }
+.proj-cell:has(> .proj[hidden]) { display: none; }
+.proj-play { position: absolute; right: 14px; bottom: 12px; z-index: 2; }
 .proj[hidden] { display: none; }
 .proj-cover { position: relative; aspect-ratio: 16 / 9; border-bottom: 1px solid var(--line); }
 .proj-body { padding: 18px; display: flex; flex-direction: column; gap: 9px; flex: 1; }
@@ -1072,6 +1076,7 @@ code { font-family: ui-monospace, Menlo, monospace; font-size: .88em; background
       </div>
 
       <div class="proj-grid">
+        <div class="proj-cell">
         <button class="proj" type="button" data-cat="solo" data-open="ballknight">
           <div class="proj-cover pj-hero pj-hero-clean" style="aspect-ratio:16/9;border-bottom:1px solid var(--line)">
             <img data-img="ball_knight_title" alt="볼 나이트 타이틀 화면, 해 질 녘 언덕길 앞 플리퍼 위에 놓인 투구 공과 멀리 보이는 마왕성">
@@ -1087,6 +1092,8 @@ code { font-family: ui-monospace, Menlo, monospace; font-size: .88em; background
             <span class="proj-open">자세히 보기 ▸</span>
           </div>
         </button>
+        <a class="pill pill-solid proj-play" href="https://jsmjsm812.github.io/portfolio/ball-knight/" target="_blank" rel="noopener" aria-label="볼 나이트 플레이하기 (새 탭)">플레이하기 ▸</a>
+        </div>
         <button class="proj" type="button" data-cat="solo" data-open="reborn">
           <div class="proj-cover pj-hero pj-hero-clean" style="aspect-ratio:16/9;border-bottom:1px solid var(--line)">
             <img data-img="reborn_title" alt="환생했더니 무기였습니다 타이틀 아트">
@@ -1486,6 +1493,7 @@ var GAME_IMG = {
 var PROJECTS = {
   ballknight: {
     title: 'BALL\nKNIGHT', name: "볼 나이트", sub: "1인 개발 · 로그라이트 핀볼 · 개발 진행 중 (2026.12.09 ~)",
+    play: 'https://jsmjsm812.github.io/portfolio/ball-knight/',
     keyArt: 'ball_knight_sky', keyArtRatio: '16/9',
     tagline: "공이 된 용사가 공주를 구하러 간다. 3D 로그라이트 핀볼",
     intro: "용사가 공으로 변해 공주를 구하러 가는 3D 로그라이트 핀볼입니다. 요정의 숲에서 출발해 어둠의 던전, 가라앉은 바다, 얼음 성채, 화산 대장간을 지나 마왕성까지 갑니다. 월드마다 스테이지가 3개씩 있고 마지막은 보스전입니다.",
@@ -2160,6 +2168,7 @@ PROJECTS.maple.facts = {
       '</div>' +
       '<div class="detail-hero-body">' +
       '<p class="d">' + esc(p.intro) + '</p>' +
+      (p.play ? '<div class="hero-cta" style="margin:16px 0 20px"><a class="pill pill-solid" href="' + p.play + '" target="_blank" rel="noopener">브라우저에서 플레이하기 ▸</a></div>' : '') +
       '<dl class="dspec">' + p.spec.map(function (s) {
         // youtu.be / github.com 값은 클릭 가능한 링크로. 채용 담당자가 주소를
         // 복사해서 붙여넣게 만들면 대부분 그냥 안 본다.
