@@ -14,7 +14,7 @@ const PROJECTS = [ // in the order they were made
   { title: 'kingdom_title', play: 'kingdom', name: '작은 왕국', when: '2026.08.25 ~ 09.06', line: '레벨업 없이 합성만으로 강해지는 타워 디펜스', sky: [0x3f9fe0, 0xe2f6ff, 0x74c24c, 0xffd84a], stars: 0 },
   { title: 'mawang_title_v2', play: 'mawang', name: '용사 때문에 레벨업', when: '2026.09.07 ~ 10.16', line: '마왕이 되어 쳐들어오는 용사를 막는 역방향 타워 디펜스', sky: [0x24081a, 0xc8343a, 0x9a4a56, 0xff5a3a], stars: 0.3 },
   { title: 'reborn_title', play: 'reborn', name: '환생했더니 무기였습니다', when: '2026.11.24 ~ 12.03', line: '원시부터 미래까지, 다섯 시대의 무기로 다시 태어나는 RPG', sky: [0x14257a, 0x7fdcff, 0x3f9a78, 0x5af0e0], stars: 0.6 },
-  { title: 'ball_knight_card', play: 'ballknight', name: '볼 나이트', when: '2026.12.09 ~ 개발 중', line: '공이 된 용사가 여섯 월드를 구르는 로그라이트 핀볼', sky: [0x1c0a3a, 0xa45ad0, 0x5d3a86, 0xffa52a], stars: 0.5 },
+  { title: 'ball_knight_title_v4', play: 'ballknight', name: '볼 나이트', when: '2026.12.09 ~ 개발 중', line: '공이 된 용사가 여섯 월드를 구르는 로그라이트 핀볼', sky: [0x1f5a80, 0xffc78a, 0x5f9a4a, 0xffc63d], stars: 0 },
 ];
 const DUSK = { sky: [0x1a1038, 0xff9466, 0x4d4670, 0xffc63d], stars: 0.8 };
 const at = i => i * GAP, which = play => PROJECTS.findIndex(p => p.play === play), GATE = at(PROJECTS.length - 1) + 22, WIDE = 15, HIGH = WIDE * 9 / 16, SCREEN_Y = 2.1 + HIGH / 2, SCREEN_Z = -3, EYE = 4.75;
